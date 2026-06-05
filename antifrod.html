@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>СТОП-МОШЕННИК — Открытая база и энциклопедия мошеннических схем</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c1:#1B3A4B;--c2:#0D6E6E;--c3:#F4A261;--c4:#E63946;
+  --c5:#A8DADC;--c6:#F1FAEE;--bg:#F7F9FB;--white:#fff;
+  --text:#12202B;--text2:#3D5A6B;--text3:#7A9AAA;
+  --border:#D6E4EA;--r:14px;--r2:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;overflow-x:hidden;max-width:100vw}
+
+/* ─── NAV ─── */
+nav{position:sticky;top:0;z-index:200;background:var(--c1);padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:'Raleway',sans-serif;font-size:17px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.logo span{color:var(--c3)}
+.nav-scroll{display:flex;gap:4px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-scroll a{font-size:11px;font-weight:700;color:rgba(255,255,255,.6);text-decoration:none;white-space:nowrap;padding:5px 9px;border-radius:6px;letter-spacing:.04em;text-transform:uppercase;transition:color .2s,background .2s}
+.nav-scroll a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-cta{background:var(--c3);color:var(--c1);font-family:'Raleway',sans-serif;font-size:11px;font-weight:800;padding:8px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;flex-shrink:0;letter-spacing:.04em}
+
+/* ─── HERO ─── */
+#hero{background:linear-gradient(160deg,var(--c1) 0%,#0D3347 60%,#092535 100%);color:#fff;padding:48px 20px 44px;position:relative;overflow:hidden}
+#hero::after{content:'';position:absolute;right:-40px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:rgba(244,162,97,.07);pointer-events:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c3);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';display:inline-block;width:24px;height:2px;background:var(--c3)}
+#hero h1{font-family:'Raleway',sans-serif;font-size:clamp(2.1rem,8vw,3.4rem);font-weight:900;line-height:1.05;margin-bottom:18px;letter-spacing:-.02em}
+#hero h1 mark{background:none;color:var(--c3)}
+.hero-lead{font-size:15px;color:rgba(255,255,255,.72);max-width:460px;margin-bottom:30px;line-height:1.75}
+.hero-cta-row{display:flex;flex-direction:column;gap:10px;max-width:320px;margin-bottom:36px}
+.btn-main{display:block;text-align:center;background:var(--c3);color:var(--c1);font-family:'Raleway',sans-serif;font-size:15px;font-weight:800;padding:15px 20px;border-radius:var(--r);text-decoration:none;border:none;cursor:pointer;transition:opacity .2s;width:100%}
+.btn-main:hover{opacity:.88}
+.btn-ghost{display:block;text-align:center;background:rgba(255,255,255,.08);color:#fff;font-size:14px;font-weight:600;padding:14px 20px;border-radius:var(--r);border:1.5px solid rgba(255,255,255,.2);text-decoration:none;cursor:pointer;transition:border-color .2s;width:100%}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5)}
+.hero-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hc{background:rgba(255,255,255,.07);border-radius:var(--r2);padding:14px 10px;text-align:center;border:1px solid rgba(255,255,255,.08)}
+.hc-num{display:block;font-family:'Raleway',sans-serif;font-size:22px;font-weight:900;color:var(--c3)}
+.hc-lbl{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-top:3px;line-height:1.3}
+
+/* ─── ОБЩИЕ СЕКЦИИ ─── */
+section{padding:40px 20px}
+.s-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.s-tag::before{content:'';display:inline-block;width:18px;height:2px;background:var(--c2)}
+h2{font-family:'Raleway',sans-serif;font-size:clamp(1.55rem,5.5vw,2.3rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+h2 em{font-style:normal;color:var(--c2)}
+.s-desc{font-size:14px;color:var(--text2);margin-bottom:26px;line-height:1.7}
+.divider{height:1px;background:var(--border);margin:0 20px}
+
+/* ─── ALERT ─── */
+.alert-strip{background:var(--c4);color:#fff;padding:14px 20px;display:flex;gap:12px;align-items:flex-start}
+.alert-strip .ico{font-size:20px;flex-shrink:0;margin-top:1px}
+.alert-strip .atxt{font-size:13px;line-height:1.6}
+.alert-strip strong{font-weight:700;display:block;margin-bottom:3px}
+
+/* ─── ПРИЗНАКИ (зелёный блок) ─── */
+#signs{background:var(--c1);color:#fff}
+#signs h2{color:#fff}
+#signs .s-tag{color:var(--c5)}
+#signs .s-tag::before{background:var(--c5)}
+#signs .s-desc{color:rgba(255,255,255,.65)}
+.signs-grid{display:flex;flex-direction:column;gap:14px}
+.sign-row{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:var(--r);padding:16px;border:1px solid rgba(255,255,255,.08)}
+.sign-ico{width:44px;height:44px;border-radius:10px;background:rgba(168,218,220,.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.sign-n{font-size:10px;font-weight:700;color:var(--c5);letter-spacing:.08em;margin-bottom:4px}
+.sign-t{font-size:15px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.sign-d{font-size:13px;color:rgba(255,255,255,.68);line-height:1.6}
+
+/* ─── ЭНЦИКЛОПЕДИЯ СХЕМ ─── */
+#encyclopedia{background:var(--bg)}
+.enc-category{margin-bottom:28px}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cat-dot.red{background:var(--c4)}
+.cat-dot.orange{background:var(--c3)}
+.cat-dot.teal{background:var(--c2)}
+.cat-dot.dark{background:var(--c1)}
+.cat-name{font-family:'Raleway',sans-serif;font-size:15px;font-weight:800;letter-spacing:.01em}
+.cat-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;letter-spacing:.04em;text-transform:uppercase}
+.cb-red{background:#FDE8E8;color:var(--c4)}
+.cb-orange{background:#FEF0E4;color:#C1520A}
+.cb-teal{background:#E0F4F4;color:var(--c2)}
+.cb-dark{background:#E4EEF2;color:var(--c1)}
+
+.scheme-list{display:flex;flex-direction:column;gap:8px}
+.scheme-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);overflow:hidden}
+.sc-head{width:100%;background:none;border:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:700;color:var(--text);text-align:left}
+.sc-icon-name{display:flex;align-items:center;gap:10px}
+.sc-emoji{font-size:20px;flex-shrink:0}
+.sc-arrow{width:26px;height:26px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text3);flex-shrink:0;transition:transform .3s,background .2s}
+.scheme-card.open .sc-arrow{transform:rotate(180deg);background:var(--c2);color:#fff}
+.sc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.scheme-card.open .sc-body{max-height:800px}
+.sc-inner{padding:0 16px 18px;border-top:1px solid var(--border)}
+.sc-risk{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;margin:12px 0 10px;letter-spacing:.03em}
+.risk-high{background:#FDE8E8;color:var(--c4)}
+.risk-med{background:#FEF0E4;color:#C1520A}
+.risk-low{background:#E0F4F4;color:var(--c2)}
+.sc-desc{font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px}
+.sc-how{font-family:'Raleway',sans-serif;font-size:12px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.sc-steps{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.sc-step{display:flex;gap:8px;font-size:13px;color:var(--text2);line-height:1.55}
+.sc-step-n{display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:50%;background:var(--c1);color:#fff;font-size:10px;font-weight:800;flex-shrink:0;margin-top:1px}
+.sc-protect{background:var(--c6);border-left:3px solid var(--c2);border-radius:0 var(--r2) var(--r2) 0;padding:12px 14px;margin-top:4px}
+.sc-protect-t{font-size:12px;font-weight:700;color:var(--c2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.sc-protect-list{display:flex;flex-direction:column;gap:4px}
+.sc-protect-item{display:flex;gap:7px;font-size:12px;color:var(--text2);line-height:1.5}
+.sc-protect-item::before{content:'✓';color:var(--c2);font-weight:900;flex-shrink:0}
+
+/* ─── БАЗА ДАННЫХ ─── */
+#cases{background:var(--white)}
+.case-card{background:var(--bg);border-radius:var(--r);border:1px solid var(--border);padding:16px;margin-bottom:10px}
+.cc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cc-id{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.06em}
+.cc-badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:6px;letter-spacing:.04em}
+.b-ok{background:#EAFAF3;color:#1A7C4E}
+.b-danger{background:#FDE8E8;color:var(--c4)}
+.b-wait{background:#FEF0E4;color:#C1520A}
+.cc-name{font-family:'Raleway',sans-serif;font-size:15px;font-weight:800;margin-bottom:4px}
+.cc-meta{font-size:12px;color:var(--text3);margin-bottom:10px}
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;background:var(--white);color:var(--text2);border:1px solid var(--border)}
+.chip.red{background:#FDE8E8;color:var(--c4);border-color:#FBC8C8}
+.add-cta{border:2px dashed var(--border);border-radius:var(--r);padding:22px 16px;text-align:center;background:var(--bg)}
+.add-cta p{font-size:13px;color:var(--text2);margin-bottom:14px}
+
+/* ─── СТАТИСТИКА ─── */
+#stats{background:var(--c2);color:#fff;padding:36px 20px}
+#stats h2{color:#fff}
+#stats .s-tag{color:rgba(255,255,255,.6)}
+#stats .s-tag::before{background:rgba(255,255,255,.4)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.stat-box{background:rgba(255,255,255,.1);border-radius:var(--r);padding:18px 14px;text-align:center;border:1px solid rgba(255,255,255,.12)}
+.sb-num{display:block;font-family:'Raleway',sans-serif;font-size:2rem;font-weight:900;color:#fff}
+.sb-lbl{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-top:4px;line-height:1.4}
+
+/* ─── ФОРМА ─── */
+#submit{background:var(--bg)}
+.form-wrap{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:22px 18px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg);border:1.5px solid var(--border);color:var(--text);font-family:'Source Sans 3',sans-serif;font-size:15px;padding:12px 14px;border-radius:var(--r2);outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--c2);background:var(--white)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--text3)}
+.fg textarea{min-height:100px;resize:vertical}
+.fg-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-note{background:var(--c6);border-radius:var(--r2);padding:12px 14px;font-size:13px;color:var(--c1);line-height:1.6;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start}
+.form-note .fnico{flex-shrink:0;margin-top:1px}
+
+/* ─── СОВЕТЫ ─── */
+#tips{background:var(--c1);color:#fff}
+#tips h2{color:#fff}
+#tips .s-tag{color:var(--c5);font-size:11px}
+#tips .s-tag::before{background:var(--c5)}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.tip-box{background:rgba(255,255,255,.07);border-radius:var(--r);padding:16px 14px;border:1px solid rgba(255,255,255,.1)}
+.tip-ico{font-size:24px;margin-bottom:10px;display:block}
+.tip-t{font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.tip-d{font-size:13px;color:rgba(255,255,255,.65);line-height:1.6}
+
+/* ─── КУДА ОБРАЩАТЬСЯ ─── */
+#contacts{background:var(--bg)}
+.contacts-list{display:flex;flex-direction:column;gap:10px}
+.contact-row{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:16px;display:flex;gap:14px;align-items:center}
+.cr-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.cr-org{font-size:14px;font-weight:700;margin-bottom:3px}
+.cr-num{font-size:13px;color:var(--text2)}
+.cr-num strong{color:var(--c2);font-weight:700}
+
+/* ─── FAQ ─── */
+#faq{background:var(--white)}
+.faq-card{background:var(--bg);border-radius:var(--r);border:1px solid var(--border);margin-bottom:8px;overflow:hidden}
+.faq-btn{width:100%;background:none;border:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:700;color:var(--text);text-align:left}
+.faq-arr{font-size:16px;color:var(--c2);flex-shrink:0;transition:transform .3s}
+.faq-card.open .faq-arr{transform:rotate(180deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-card.open .faq-body{max-height:400px}
+.faq-inner{padding:0 16px 16px;font-size:13px;color:var(--text2);line-height:1.75;border-top:1px solid var(--border);padding-top:12px}
+
+/* ─── FOOTER ─── */
+footer{background:var(--c1);color:rgba(255,255,255,.55);padding:30px 20px}
+.ft-logo{font-family:'Raleway',sans-serif;font-size:19px;font-weight:900;color:#fff;margin-bottom:10px}
+.ft-logo span{color:var(--c3)}
+.ft-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0;list-style:none}
+.ft-links a{font-size:12px;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:#fff}
+footer p{font-size:12px;line-height:1.7}
+
+/* ─── REVEAL ─── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.rv.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">СТОП-<span>МОШЕННИК</span></a>
+  <div class="nav-scroll">
+    <a href="#signs">Признаки</a>
+    <a href="#encyclopedia">Схемы</a>
+    <a href="#cases">База</a>
+    <a href="#submit">Сообщить</a>
+    <a href="#tips">Советы</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#submit" class="nav-cta">+ Добавить</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Открытая платформа защиты граждан</div>
+  <h1>Всё о <mark>мошенничестве</mark> —<br>в одном месте</h1>
+  <p class="hero-lead">Энциклопедия схем обмана, чёрный список мошенников и пространство, где каждый может предупредить других о своём случае.</p>
+  <div class="hero-cta-row">
+    <a href="#encyclopedia" class="btn-main">Изучить схемы мошенников</a>
+    <a href="#submit" class="btn-ghost">Сообщить о мошенничестве →</a>
+  </div>
+  <div class="hero-counters">
+    <div class="hc"><span class="hc-num">0</span><span class="hc-lbl">Случаев в базе</span></div>
+    <div class="hc"><span class="hc-num">0</span><span class="hc-lbl">Подтверждено</span></div>
+    <div class="hc"><span class="hc-num">0</span><span class="hc-lbl">Предупреждено</span></div>
+  </div>
+</section>
+
+<!-- ALERT -->
+<div class="alert-strip">
+  <div class="ico">⚠️</div>
+  <div class="atxt">
+    <strong>Правовое предупреждение</strong>
+    Публикация ложной информации о реальных людях или организациях является клеветой и преследуется по ст. 128.1 УК РФ. Все данные проходят модерацию. Если вы стали жертвой — немедленно обращайтесь в полицию по номеру 102.
+  </div>
+</div>
+
+<!-- ПРИЗНАКИ МОШЕННИКА -->
+<section id="signs">
+  <div class="s-tag rv">Как распознать</div>
+  <h2 class="rv">7 главных признаков<br><em style="color:var(--c5)">мошенника</em></h2>
+  <p class="s-desc rv" style="color:rgba(255,255,255,.65)">Эти признаки работают для большинства схем — независимо от вида мошенничества</p>
+  <div class="signs-grid">
+    <div class="sign-row rv">
+      <div class="sign-ico">🧠</div>
+      <div>
+        <p class="sign-n">ПРИЗНАК 01</p>
+        <p class="sign-t">Манипуляция эмоциями</p>
+        <p class="sign-d">Страх, срочность, жадность или сочувствие — мошенники целенаправленно вызывают сильные эмоции, чтобы отключить критическое мышление. Вас намеренно выбивают из равновесия.</p>
+      </div>
+    </div>
+    <div class="sign-row rv">
+      <div class="sign-ico">⏱️</div>
+      <div>
+        <p class="sign-n">ПРИЗНАК 02</p>
+        <p class="sign-t">Искусственная срочность</p>
+        <p class="sign-d">«Акция только сегодня», «последнее место», «счёт заблокируют через час» — любое давление с ограничением времени создаётся специально, чтобы вы не успели проверить информацию.</p>
+      </div>
+    </div>
+    <div class="sign-row rv">
+      <div class="sign-ico">💰</div>
+      <div>
+        <p class="sign-n">ПРИЗНАК 03</p>
+        <p class="sign-t">Обещания лёгких денег</p>
+        <p class="sign-d">Гарантированная доходность 30–300% в месяц невозможна в легальном бизнесе. Если вам обещают деньги «просто так» или «без усилий» — это всегда ловушка.</p>
+      </div>
+    </div>
+    <div class="sign-row rv">
+      <div class="sign-ico">🔐</div>
+      <div>
+        <p class="sign-n">ПРИЗНАК 04</p>
+        <p class="sign-t">Запрос секретных данных</p>
+        <p class="sign-d">PIN-код, CVV, код из СМС, пароль — настоящий банк или госорган никогда это не спросит. Запрос таких данных означает только одно: перед вами мошенник.</p>
+      </div>
+    </div>
+    <div class="sign-row rv">
+      <div class="sign-ico">🤫</div>
+      <div>
+        <p class="sign-n">ПРИЗНАК 05</p>
+        <p class="sign-n">ПРИЗНАК 05</p>
+        <p class="sign-t">Просьба сохранять тайну</p>
+        <p class="sign-d">«Никому не рассказывайте», «это конфиденциально», «родственники не поймут» — мошенник изолирует жертву, чтобы никто не смог предупредить о схеме вовремя.</p>
+      </div>
+    </div>
+    <div class="sign-row rv">
+      <div class="sign-ico">🌐</div>
+      <div>
+        <p class="sign-n">ПРИЗНАК 06</p>
+        <p class="sign-t">Контакт по незнакомому каналу</p>
+        <p class="sign-d">Случайный звонок, письмо, сообщение в мессенджере от незнакомца с «выгодным предложением» — вы их не знаете, они знают вас. Скорее всего, ваши данные были куплены или украдены.</p>
+      </div>
+    </div>
+    <div class="sign-row rv">
+      <div class="sign-ico">📋</div>
+      <div>
+        <p class="sign-n">ПРИЗНАК 07</p>
+        <p class="sign-t">Непрозрачные условия и документы</p>
+        <p class="sign-d">Договор нужно подписать срочно, важные условия написаны мелким шрифтом, лицензии нет или её «стесняются» показать — всё это признаки того, что реальные условия скрывают намеренно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЭНЦИКЛОПЕДИЯ СХЕМ -->
+<section id="encyclopedia">
+  <div class="s-tag rv">Полная энциклопедия</div>
+  <h2 class="rv">Схемы и виды <em>мошенничества</em></h2>
+  <p class="s-desc rv">Подробное описание каждой схемы, как она работает и как защититься — раскройте любой раздел</p>
+
+  <!-- ── КАТЕГОРИЯ 1: ТЕЛЕФОН И СЕТЬ ── -->
+  <div class="enc-category rv">
+    <div class="cat-header">
+      <div class="cat-dot red"></div>
+      <span class="cat-name">Телефон и интернет</span>
+      <span class="cat-badge cb-red">Высокий риск</span>
+    </div>
+    <div class="scheme-list">
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">📞</span>Звонки от «службы безопасности банка»</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Самая массовая схема в России. Мошенники подделывают номера реальных банков и звонят с сообщением, что «на вашем счёте зафиксирована подозрительная операция». Цель — заставить перевести деньги на «безопасный счёт» или раскрыть данные карты.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Звонок с номера, похожего на банковский (подмена Caller ID)</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>«Оператор» сообщает о подозрительном переводе с вашего счёта</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Нагнетают панику: «сейчас деньги спишут», «счёт будет заблокирован»</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Предлагают «спасти» деньги — перевести на «защищённый счёт ЦБ»</div>
+            <div class="sc-step"><div class="sc-step-n">5</div>Или просят сообщить код из СМС «для отмены операции»</div>
+            <div class="sc-step"><div class="sc-step-n">6</div>После получения данных или перевода — пропадают</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Настоящий банк никогда не просит сообщить CVV, PIN или код из СМС</div>
+              <div class="sc-protect-item">Положите трубку и перезвоните в банк по номеру на карте</div>
+              <div class="sc-protect-item">Подключите в приложении банка защиту от мошенников</div>
+              <div class="sc-protect-item">«Безопасного счёта ЦБ» не существует — это схема</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">👮</span>Звонки от «полиции» и «прокуратуры»</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Звонят от имени следователя, прокурора или ФСБ. Сообщают, что «ваши деньги используются в преступной схеме» или «вы являетесь соучастником». Запугивают уголовной ответственностью, предлагают «сотрудничество» — снять деньги и передать «оперативнику».</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Звонок якобы от полиции, ФСБ, Следственного комитета</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Сообщают о «деле», в котором вы фигурируете</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Угрожают арестом или штрафом, если не «поможете следствию»</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Просят снять деньги и передать или перевести «для сохранности»</div>
+            <div class="sc-step"><div class="sc-step-n">5</div>Требуют молчать и не обсуждать с родственниками</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Полиция и прокуратура никогда не звонят с просьбой перевести деньги</div>
+              <div class="sc-protect-item">Повесьте трубку и позвоните 102 — сообщите о звонке</div>
+              <div class="sc-protect-item">Сразу расскажите родственникам — изоляция работает на мошенника</div>
+              <div class="sc-protect-item">Настоящий следователь вызывает официальной повесткой</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">💻</span>Фишинг — поддельные сайты</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Создают точные копии сайтов банков, Госуслуг, маркетплейсов, почтовых сервисов. Пользователь вводит логин, пароль или данные карты — они уходят мошенникам. Ссылки распространяются через СМС, email, мессенджеры и рекламу.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Жертва получает сообщение: «Ваш аккаунт заблокирован — войдите для восстановления»</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Ссылка ведёт на сайт, неотличимый от оригинала визуально</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Жертва вводит логин и пароль или данные карты</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Данные немедленно используются для кражи денег или взлома</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Всегда проверяйте адресную строку — sberbank.ru ≠ sber-bank.ru</div>
+              <div class="sc-protect-item">Переходите на сайты банков только из закладок или вводя адрес вручную</div>
+              <div class="sc-protect-item">Включите двухфакторную аутентификацию везде, где возможно</div>
+              <div class="sc-protect-item">Проверяйте наличие HTTPS и замка в адресной строке</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">🤖</span>Мошенничество с голосовым ИИ и дипфейками</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Новая угроза</span>
+          <p class="sc-desc">Новейшая схема: мошенники клонируют голос родственника из записей в соцсетях и звонят с просьбой «срочно перевести деньги — попал в аварию / задержали полицейские». Видеодипфейки используются в звонках в мессенджерах.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Собирают голосовые записи из соцсетей (Stories, видео, Reels)</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>ИИ клонирует голос за несколько секунд образца</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Звонок якобы от сына / дочери / родителя: «Мама, я попал в беду, нужны деньги, никому не говори»</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Затем звонит «полицейский» с подтверждением ситуации</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Придумайте с близкими кодовое слово для экстренных ситуаций</div>
+              <div class="sc-protect-item">Перезвоните родственнику на его обычный номер</div>
+              <div class="sc-protect-item">Ограничьте доступ к голосовым записям в соцсетях</div>
+              <div class="sc-protect-item">Задайте вопрос, ответ на который знает только настоящий родственник</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">📱</span>Вишинг через мессенджеры</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Взламывают аккаунт знакомого в Telegram, WhatsApp или ВКонтакте и пишут от его имени: «Срочно нужны деньги, потом верну, карта заблокирована». Жертва доверяет, потому что знает этого человека.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Взламывают аккаунт (через фишинг или покупку базы)</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Пишут всем контактам от имени владельца аккаунта</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Просят перевести деньги «на чужую карту» — «своя заблокирована»</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>После перевода аккаунт снова переходит под другие атаки</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Позвоните другу по телефону — убедитесь, что это действительно он</div>
+              <div class="sc-protect-item">Включите двухфакторную аутентификацию в Telegram и WhatsApp</div>
+              <div class="sc-protect-item">Никогда не переводите деньги только на основании сообщения в чате</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div><!-- /cat 1 -->
+
+  <!-- ── КАТЕГОРИЯ 2: ФИНАНСЫ И ИНВЕСТИЦИИ ── -->
+  <div class="enc-category rv">
+    <div class="cat-header">
+      <div class="cat-dot orange"></div>
+      <span class="cat-name">Финансы и инвестиции</span>
+      <span class="cat-badge cb-orange">Крупный ущерб</span>
+    </div>
+    <div class="scheme-list">
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">📈</span>Псевдоброкеры и лжеинвестиции</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Создают профессиональные торговые платформы с красивым интерфейсом, на которых «деньги растут». Жертва видит прибыль на экране, но реального счёта нет — цифры нарисованы. При попытке вывести деньги появляются «налоги», «комиссии» и «верификация», которые нужно оплатить.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Реклама в соцсетях или звонок «персонального брокера»</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Предлагают вложить небольшую сумму «для пробы»</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>На платформе показывают быстрый рост «капитала»</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Убеждают довнести деньги: «сейчас отличный момент»</div>
+            <div class="sc-step"><div class="sc-step-n">5</div>При запросе вывода — появляется «налог 13%», «верификационный сбор»</div>
+            <div class="sc-step"><div class="sc-step-n">6</div>После уплаты «сбора» — очередное препятствие или исчезновение</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Проверяйте лицензию на cbr.ru — все легальные брокеры там есть</div>
+              <div class="sc-protect-item">Гарантированная доходность — признак мошенничества</div>
+              <div class="sc-protect-item">Легальный брокер не берёт деньги «за вывод» — это ваши деньги</div>
+              <div class="sc-protect-item">Ищите отзывы через форумы и независимые сайты, а не через ссылки от «брокера»</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">🔺</span>Финансовые пирамиды</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Система, при которой доход участника формируется за счёт взносов новых участников. Ранние вкладчики получают выплаты, создавая видимость реального бизнеса. Когда поток новых участников иссякает — пирамида рушится, большинство теряет деньги.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Обещают стабильный высокий доход (10–30% в месяц)</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Первые участники реально получают выплаты — это приманка</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Система требует постоянного привлечения новых вкладчиков</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Организаторы выводят деньги и объявляют банкротство</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Если доход зависит от привлечения новых людей — это пирамида</div>
+              <div class="sc-protect-item">Реальный бизнес зарабатывает на продаже товара или услуги, а не на взносах</div>
+              <div class="sc-protect-item">Проверьте компанию в реестре ЦБ на предмет предупреждений</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">₿</span>Криптовалютный скам</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Продают несуществующие криптовалюты, фиктивные NFT или предлагают «майнинг» с гарантированной прибылью. Также распространён сценарий «pig butchering» (откорм свиньи): долго завоёвывают доверие, затем убеждают вложить крупную сумму в крипту.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Случайное знакомство онлайн — «успешный инвестор» делится советами</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Недели или месяцы общения для построения доверия</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Предлагают «уникальную возможность» в крипте — показывают фиктивные доходы</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Жертва вкладывает крупную сумму — деньги пропадают вместе с «другом»</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Незнакомец онлайн, рекомендующий крипту — 99% мошенник</div>
+              <div class="sc-protect-item">Реальная криптобиржа — Binance, Coinbase, Bybit, а не неизвестный «эксклюзивный» сайт</div>
+              <div class="sc-protect-item">Крипту нельзя вернуть после перевода — будьте вдвойне осторожны</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">💳</span>Чёрные кредиторы и МФО-ловушки</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-med">⚠ Средний риск</span>
+          <p class="sc-desc">Нелегальные кредиторы выдают займы без проверки документов под огромные проценты. В договоре — кабальные условия, а залогом оказывается квартира. При малейшей просрочке запускается процедура изъятия жилья.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Объявление: «Кредит без отказов, без справок, срочно»</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Предлагают подписать договор быстро и в необычном месте</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>В договоре: реальная ставка 365–700% годовых мелким шрифтом</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Залог — квартира или автомобиль; при просрочке — немедленное изъятие</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Проверяйте МФО в реестре ЦБ — cbr.ru/microfinance</div>
+              <div class="sc-protect-item">Читайте договор полностью, особенно мелкий шрифт</div>
+              <div class="sc-protect-item">Никогда не закладывайте единственное жильё под займ</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div><!-- /cat 2 -->
+
+  <!-- ── КАТЕГОРИЯ 3: ТОРГОВЛЯ И УСЛУГИ ── -->
+  <div class="enc-category rv">
+    <div class="cat-header">
+      <div class="cat-dot teal"></div>
+      <span class="cat-name">Торговля и услуги</span>
+      <span class="cat-badge cb-teal">Частый случай</span>
+    </div>
+    <div class="scheme-list">
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">🛒</span>Мошенничество на маркетплейсах и Авито</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-med">⚠ Средний риск</span>
+          <p class="sc-desc">Схема «безопасная сделка»: покупатель присылает ссылку на поддельный сайт доставки, где продавец вводит данные карты «для получения оплаты». Или продавец берёт предоплату и исчезает — товар не отправляет.</p>
+          <p class="sc-how">Как работает схема (вариант «покупатель-мошенник»):</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>«Покупатель» пишет в мессенджере: «Согласен, отправлю курьером»</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Присылает ссылку: «Введи данные карты для получения денег»</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Сайт поддельный — данные карты крадутся немедленно</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Со счёта продавца списываются деньги</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Все сделки — только через встроенную систему платформы</div>
+              <div class="sc-protect-item">Для получения денег данные карты вводить не нужно — только номер</div>
+              <div class="sc-protect-item">Не переходите по ссылкам от незнакомых покупателей</div>
+              <div class="sc-protect-item">Предоплата незнакомым — только через защищённую сделку платформы</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">🏠</span>Мошенничество с арендой и продажей жилья</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Публикуют объявления об аренде несуществующих квартир по ценам ниже рынка. После звонка требуют задаток «чтобы снять с рекламы». Квартира либо не существует, либо уже сдана, либо одновременно сдаётся нескольким людям.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Объявление с привлекательной ценой и отличными фото (чужими)</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>«Хозяин за рубежом», осмотр невозможен — только по предоплате</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>После задатка — тишина или новые отговорки</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Двойная аренда: несколько человек «снимают» одну квартиру</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Никакой предоплаты без личного осмотра квартиры</div>
+              <div class="sc-protect-item">Проверьте собственника через Росреестр перед любыми деньгами</div>
+              <div class="sc-protect-item">Цена ниже рынка на 20%+ — почти всегда мошенничество</div>
+              <div class="sc-protect-item">Договор аренды подписывайте только при личной встрече</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">💼</span>Лжеработодатели и вакансии-ловушки</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-med">⚠ Средний риск</span>
+          <p class="sc-desc">Публикуют фиктивные вакансии с высокой зарплатой. Перед трудоустройством требуют оплатить «медкомиссию», «обучение», «форму» или «страховой взнос». Деньги берут — на работу не берут. Другой вариант: вербуют в нелегальные колл-центры.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Привлекательная вакансия: «100 000 ₽, без опыта, удалённо»</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>После «собеседования» — требование оплатить что-то</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>После оплаты — отказ, молчание или постоянные новые «взносы»</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Настоящий работодатель никогда не берёт деньги с соискателя</div>
+              <div class="sc-protect-item">Проверяйте компанию в ЕГРЮЛ на сайте ФНС</div>
+              <div class="sc-protect-item">Слишком высокая зарплата «без опыта» — красный флаг</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">🎁</span>Фиктивные призы и выигрыши</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-low">✓ Низкий ущерб</span>
+          <p class="sc-desc">СМС, письмо или звонок: «Вы выиграли автомобиль / миллион / iPhone». Для получения приза нужно оплатить «налог», «страховку», «доставку» или «таможенный сбор». Приза не существует — деньги уходят мошенникам.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Сообщение о выигрыше в конкурсе, в котором вы не участвовали</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Для получения приза нужно «оплатить оформление»</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>После оплаты — новое препятствие или полное исчезновение</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">В реальных лотереях налоги удерживаются из выигрыша, не оплачиваются отдельно</div>
+              <div class="sc-protect-item">Вы не можете выиграть в конкурсе, в котором не участвовали</div>
+              <div class="sc-protect-item">Проверьте организатора конкурса через официальный сайт компании</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div><!-- /cat 3 -->
+
+  <!-- ── КАТЕГОРИЯ 4: ЛИЧНЫЕ ОТНОШЕНИЯ ── -->
+  <div class="enc-category rv">
+    <div class="cat-header">
+      <div class="cat-dot dark"></div>
+      <span class="cat-name">Личные отношения и доверие</span>
+      <span class="cat-badge cb-dark">Скрытая угроза</span>
+    </div>
+    <div class="scheme-list">
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">❤️</span>Романтические аферы (Romance Scam)</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Мошенники создают идеальный образ: красивый, успешный, одинокий человек за рубежом. Месяцами поддерживают переписку, создавая эмоциональную привязанность. Затем просят деньги на «билет», «операцию», «бизнес-проблему». Жертвы теряют от сотен тысяч до миллионов рублей.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Знакомство в соцсетях, приложении для знакомств или случайное сообщение</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>2–6 месяцев интенсивного общения, «влюблённость», планы на будущее</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Никогда не соглашается на видеозвонок или встречу — всегда причина</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Первая просьба денег — небольшая, как «проверка» доверия</div>
+            <div class="sc-step"><div class="sc-step-n">5</div>Суммы нарастают, давление усиливается: «Ты же меня любишь?»</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Проверьте фото через Google Images или TinEye</div>
+              <div class="sc-protect-item">Настаивайте на видеозвонке — мошенник всегда найдёт отговорку</div>
+              <div class="sc-protect-item">Обсудите ситуацию с близкими — эмоциональная привязанность мешает объективности</div>
+              <div class="sc-protect-item">Человек, которого вы никогда не видели, не имеет права просить деньги</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">🔮</span>Мошенники-экстрасенсы и «снятие порчи»</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-med">⚠ Средний риск</span>
+          <p class="sc-desc">Предлагают «снять порчу», «привязать» партнёра, «открыть денежный канал» или «снять сглаз». Начинают с небольших сумм, постепенно увеличивая ставки. Используют психологические манипуляции и создают зависимость у уязвимых людей.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Бесплатная «диагностика» — находят «серьёзную проблему»</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Называют небольшую цену за «ритуал» — для проверки платёжеспособности</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>«Ритуал не помог» — нужен более мощный, дороже</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Цикл повторяется; суммы доходят до сотен тысяч рублей</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">«Порчи», «сглаза» и «денежных каналов» не существует — это эксплуатация веры</div>
+              <div class="sc-protect-item">Если родственник платит экстрасенсам — поговорите с ним мягко, без осуждения</div>
+              <div class="sc-protect-item">Обратитесь к психологу — это поможет разобраться в причинах обращения к магам</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">👶</span>Мошенничество с благотворительностью</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-med">⚠ Средний риск</span>
+          <p class="sc-desc">Создают поддельные благотворительные фонды или копируют реальные. Собирают деньги «на лечение ребёнка» или «пострадавшим от катастрофы» — средства уходят мошенникам. Также встречаются фиктивные приюты для животных.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Публикация в соцсетях с трогательной историей и фото (чужими)</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Реквизиты частного лица, а не официального фонда</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>После сбора нужной суммы аккаунт удаляется</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Жертвуйте только через проверенные фонды с отчётностью (Нужна помощь, DMS, AdVita)</div>
+              <div class="sc-protect-item">Реквизиты физлица без документов — не жертвуйте</div>
+              <div class="sc-protect-item">Проверьте фонд в реестре Минюста: minjust.gov.ru</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div><!-- /cat 4 -->
+
+  <!-- ── КАТЕГОРИЯ 5: ДОКУМЕНТЫ И КРЕДИТЫ ── -->
+  <div class="enc-category rv">
+    <div class="cat-header">
+      <div class="cat-dot red"></div>
+      <span class="cat-name">Документы, кредиты и персональные данные</span>
+      <span class="cat-badge cb-red">Высокий риск</span>
+    </div>
+    <div class="scheme-list">
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">🪪</span>Оформление кредита на чужое имя</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Используя украденные или купленные персональные данные, мошенники оформляют кредиты и займы онлайн — в МФО, которые не требуют личного присутствия. Жертва узнаёт об этом спустя месяцы, когда начинают звонить коллекторы.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Персональные данные утекают из баз, соцсетей или через фишинг</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Онлайн-заявка в МФО с минимальной проверкой</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Деньги уходят на счёт мошенников</div>
+            <div class="sc-step"><div class="sc-step-n">4</div>Жертве приходят требования по долгу, которого она не брала</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Проверяйте кредитную историю на Госуслугах раз в несколько месяцев</div>
+              <div class="sc-protect-item">Установите запрет на кредиты без личного присутствия в ЦБ</div>
+              <div class="sc-protect-item">Не публикуйте фото паспорта и СНИЛС в сети</div>
+              <div class="sc-protect-item">Обнаружили чужой кредит — немедленно в полицию и МФО</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="scheme-card">
+        <button class="sc-head">
+          <div class="sc-icon-name"><span class="sc-emoji">📂</span>Мошенничество с Госуслугами</div>
+          <span class="sc-arrow">▾</span>
+        </button>
+        <div class="sc-body"><div class="sc-inner">
+          <span class="sc-risk risk-high">⚡ Критический риск</span>
+          <p class="sc-desc">Взламывают аккаунт на Госуслугах (через фишинг или подбор пароля) и используют его для оформления займов, электронной подписи, подачи налоговых вычетов на чужие счета или продажи персональных данных.</p>
+          <p class="sc-how">Как работает схема:</p>
+          <div class="sc-steps">
+            <div class="sc-step"><div class="sc-step-n">1</div>Письмо или СМС: «Ваш аккаунт Госуслуг требует подтверждения»</div>
+            <div class="sc-step"><div class="sc-step-n">2</div>Переход на поддельный сайт, ввод логина и пароля</div>
+            <div class="sc-step"><div class="sc-step-n">3</div>Доступ к аккаунту позволяет оформить ЭЦП или займы</div>
+          </div>
+          <div class="sc-protect">
+            <p class="sc-protect-t">🛡 Как защититься</p>
+            <div class="sc-protect-list">
+              <div class="sc-protect-item">Включите двухфакторную аутентификацию на Госуслугах</div>
+              <div class="sc-protect-item">Gosuslugi.ru — единственный официальный адрес, других нет</div>
+              <div class="sc-protect-item">Установите сложный уникальный пароль</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div><!-- /cat 5 -->
+
+</section>
+
+<!-- СТАТИСТИКА -->
+<section id="stats">
+  <div class="s-tag rv" style="color:rgba(255,255,255,.6)">Масштаб проблемы</div>
+  <h2 class="rv" style="color:#fff">Мошенничество в России<br><em style="color:var(--c3)">сегодня</em></h2>
+  <div class="stats-grid">
+    <div class="stat-box rv">
+      <span class="sb-num">14,2 млрд ₽</span>
+      <span class="sb-lbl">украдено у граждан России за один квартал (ЦБ, 2024)</span>
+    </div>
+    <div class="stat-box rv">
+      <span class="sb-num">277 тыс.</span>
+      <span class="sb-lbl">операций без согласия клиента в квартал</span>
+    </div>
+    <div class="stat-box rv">
+      <span class="sb-num">75%</span>
+      <span class="sb-lbl">случаев — телефонное и интернет-мошенничество</span>
+    </div>
+    <div class="stat-box rv">
+      <span class="sb-num">7,7%</span>
+      <span class="sb-lbl">средств возвращается жертвам — по данным ЦБ</span>
+    </div>
+  </div>
+</section>
+
+<!-- БАЗА ДАННЫХ -->
+<section id="cases">
+  <div class="s-tag rv">Чёрный список</div>
+  <h2 class="rv">Задокументированные <em>случаи</em></h2>
+  <p class="s-desc rv">Проверенные обращения от пострадавших. Станьте первым, кто добавит случай.</p>
+
+  <div class="case-card rv">
+    <div class="cc-top">
+      <span class="cc-id">#0001 · 01.06.2025</span>
+      <span class="cc-badge b-ok">Подтверждён</span>
+    </div>
+    <p class="cc-name">ООО «РостИнвест» <span style="font-weight:400;font-size:13px;color:var(--text3)">(пример записи)</span></p>
+    <p class="cc-meta">📍 Москва · Финансовая пирамида</p>
+    <div class="cc-chips">
+      <span class="chip red">Ущерб: 3 400 000 ₽</span>
+      <span class="chip">15 пострадавших</span>
+      <span class="chip">ООО, ОГРН: ···</span>
+    </div>
+  </div>
+
+  <div class="case-card rv">
+    <div class="cc-top">
+      <span class="cc-id">#0002 · 15.05.2025</span>
+      <span class="cc-badge b-danger">Активен</span>
+    </div>
+    <p class="cc-name">sber-bank-online.ru <span style="font-weight:400;font-size:13px;color:var(--text3)">(пример записи)</span></p>
+    <p class="cc-meta">🌐 Онлайн · Фишинговый сайт</p>
+    <div class="cc-chips">
+      <span class="chip red">Ущерб: 120 000 ₽</span>
+      <span class="chip">3 пострадавших</span>
+    </div>
+  </div>
+
+  <div class="case-card rv">
+    <div class="cc-top">
+      <span class="cc-id">#0003 · 10.05.2025</span>
+      <span class="cc-badge b-wait">На проверке</span>
+    </div>
+    <p class="cc-name">Иванов И.И. — аренда квартиры <span style="font-weight:400;font-size:13px;color:var(--text3)">(пример записи)</span></p>
+    <p class="cc-meta">📍 Санкт-Петербург · Фиктивная аренда</p>
+    <div class="cc-chips">
+      <span class="chip red">Ущерб: 80 000 ₽</span>
+      <span class="chip">1 пострадавший</span>
+    </div>
+  </div>
+
+  <div class="add-cta rv">
+    <p>Знаете о мошеннике? Добавьте случай — предупредите тысячи людей.</p>
+    <a href="#submit" class="btn-main" style="max-width:260px;margin:0 auto;display:block;">+ Добавить случай в базу</a>
+  </div>
+</section>
+
+<!-- СОВЕТЫ -->
+<section id="tips">
+  <div class="s-tag rv">Правила безопасности</div>
+  <h2 class="rv">10 правил, которые<br>защитят вас</h2>
+  <div class="tips-grid">
+    <div class="tip-box rv"><span class="tip-ico">🔑</span><p class="tip-t">Уникальные пароли</p><p class="tip-d">Разные пароли для каждого сервиса. Используйте менеджер паролей.</p></div>
+    <div class="tip-box rv"><span class="tip-ico">📲</span><p class="tip-t">Двухфакторная защита</p><p class="tip-d">Включите 2FA на Госуслугах, банках и мессенджерах.</p></div>
+    <div class="tip-box rv"><span class="tip-ico">🔇</span><p class="tip-t">Не говорите коды</p><p class="tip-d">Коды из СМС и PIN — никому. Даже «сотруднику банка».</p></div>
+    <div class="tip-box rv"><span class="tip-ico">⏸️</span><p class="tip-t">Возьмите паузу</p><p class="tip-d">Любое давление с требованием решить немедленно — повод остановиться.</p></div>
+    <div class="tip-box rv"><span class="tip-ico">🔍</span><p class="tip-t">Проверяйте ссылки</p><p class="tip-d">Вводите адреса банков вручную. Не переходите по ссылкам из СМС.</p></div>
+    <div class="tip-box rv"><span class="tip-ico">💬</span><p class="tip-t">Говорите с близкими</p><p class="tip-d">Обсудите подозрительную ситуацию с родственниками — они помогут увидеть очевидное.</p></div>
+    <div class="tip-box rv"><span class="tip-ico">📋</span><p class="tip-t">Проверяйте документы</p><p class="tip-d">Читайте договоры полностью. Мелкий шрифт — там самое важное.</p></div>
+    <div class="tip-box rv"><span class="tip-ico">📊</span><p class="tip-t">Следите за кредитной историей</p><p class="tip-d">Проверяйте на Госуслугах раз в квартал — нет ли чужих займов.</p></div>
+    <div class="tip-box rv"><span class="tip-ico">🏦</span><p class="tip-t">Проверяйте лицензии</p><p class="tip-d">Любую финансовую организацию — через cbr.ru до вложения денег.</p></div>
+    <div class="tip-box rv"><span class="tip-ico">🚨</span><p class="tip-t">Сохраняйте доказательства</p><p class="tip-d">Скриншоты, переписку, чеки — это основа для заявления в полицию.</p></div>
+  </div>
+</section>
+
+<!-- ФОРМА -->
+<section id="submit">
+  <div class="s-tag rv">Сообщить</div>
+  <h2 class="rv">Расскажите о мошеннике.<br><em>Защитите других.</em></h2>
+  <p class="s-desc rv">Ваши данные не публикуются. Используются только для проверки информации.</p>
+  <div class="form-wrap rv">
+    <div class="fg">
+      <label>Название / Имя мошенника</label>
+      <input type="text" placeholder="ООО «Компания», ФИО, псевдоним, сайт, телефон...">
+    </div>
+    <div class="fg-2">
+      <div class="fg">
+        <label>Вид мошенничества</label>
+        <select>
+          <option value="">— Выберите —</option>
+          <option>Звонки от «банка» / «полиции»</option>
+          <option>Фишинговый сайт</option>
+          <option>Псевдоброкер / лжеинвестиции</option>
+          <option>Финансовая пирамида</option>
+          <option>Криптовалютный скам</option>
+          <option>Маркетплейс / объявления</option>
+          <option>Мошенничество с арендой / жильём</option>
+          <option>Лжеработодатель</option>
+          <option>Романтическая афера</option>
+          <option>Кредит на чужое имя</option>
+          <option>Чёрный кредитор / МФО</option>
+          <option>Благотворительность-фейк</option>
+          <option>Экстрасенс / «снятие порчи»</option>
+          <option>Взлом аккаунта (мессенджер / соцсеть)</option>
+          <option>Мошенничество с Госуслугами</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Сумма ущерба (₽)</label>
+        <input type="text" placeholder="0">
+      </div>
+    </div>
+    <div class="fg">
+      <label>Контакты мошенника</label>
+      <input type="text" placeholder="Сайт, телефон, email, аккаунт в соцсетях, ИНН/ОГРН...">
+    </div>
+    <div class="fg">
+      <label>Описание схемы</label>
+      <textarea placeholder="Подробно: как познакомились, что обещали, как происходил обман, чем закончилось..."></textarea>
+    </div>
+    <div class="fg">
+      <label>Ваш email (не публикуется)</label>
+      <input type="email" placeholder="для связи с модератором при необходимости">
+    </div>
+    <div class="form-note rv">
+      <span class="fnico">📌</span>
+      После отправки модератор проверит информацию в течение 1–3 рабочих дней. Подтверждённые случаи публикуются в базе. Ложные обвинения не публикуются и могут стать основанием для юридических последствий.
+    </div>
+    <button class="btn-main" type="button" style="font-size:15px;border:none">Отправить на проверку →</button>
+  </div>
+</section>
+
+<!-- КУДА ОБРАЩАТЬСЯ -->
+<section id="contacts">
+  <div class="s-tag rv">Официальные органы</div>
+  <h2 class="rv">Куда обращаться <em>при мошенничестве</em></h2>
+  <p class="s-desc rv">Обращение в правоохранительные органы — обязательный шаг. Платформа не заменяет полицию.</p>
+  <div class="contacts-list">
+    <div class="contact-row rv">
+      <div class="cr-ico" style="background:#FDE8E8">🚔</div>
+      <div>
+        <p class="cr-org">МВД России — полиция</p>
+        <p class="cr-num">Телефон: <strong>102</strong> · Горячая линия: <strong>8-800-222-74-47</strong><br>Онлайн: mvd.ru/request_main</p>
+      </div>
+    </div>
+    <div class="contact-row rv">
+      <div class="cr-ico" style="background:#E0F4F4">🏦</div>
+      <div>
+        <p class="cr-org">Банк России (ЦБ РФ)</p>
+        <p class="cr-num">Интернет-приёмная: <strong>cbr.ru/reception</strong><br>Проверка лицензий: <strong>cbr.ru/registries</strong></p>
+      </div>
+    </div>
+    <div class="contact-row rv">
+      <div class="cr-ico" style="background:#EEF2FF">📡</div>
+      <div>
+        <p class="cr-org">Роскомнадзор — жалобы на сайты</p>
+        <p class="cr-num">Заблокировать мошеннический сайт: <strong>eais.rkn.gov.ru</strong></p>
+      </div>
+    </div>
+    <div class="contact-row rv">
+      <div class="cr-ico" style="background:#FEF0E4">⚖️</div>
+      <div>
+        <p class="cr-org">Генеральная прокуратура РФ</p>
+        <p class="cr-num">Онлайн-обращения: <strong>epp.genproc.gov.ru</strong></p>
+      </div>
+    </div>
+    <div class="contact-row rv">
+      <div class="cr-ico" style="background:#EAFAF3">🛡</div>
+      <div>
+        <p class="cr-org">Роспотребнадзор — защита потребителей</p>
+        <p class="cr-num">Горячая линия: <strong>8-800-555-49-43</strong> (бесплатно)<br>rospotrebnadzor.ru</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="s-tag rv">FAQ</div>
+  <h2 class="rv">Частые <em>вопросы</em></h2>
+  <div class="faq-list">
+
+    <div class="faq-card rv">
+      <button class="faq-btn">Как быстро моё обращение появится в базе? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Проверка занимает 1–3 рабочих дня. При подробном описании и доказательствах — быстрее. После публикации вы получите уведомление на email.</div></div>
+    </div>
+    <div class="faq-card rv">
+      <button class="faq-btn">Заменяет ли сайт обращение в полицию? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Нет. Платформа информационная — только полиция может возбудить дело, провести расследование и помочь вернуть деньги. Обращайтесь в оба места параллельно.</div></div>
+    </div>
+    <div class="faq-card rv">
+      <button class="faq-btn">Могу ли я оспорить запись обо мне? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Да. Напишите нам — проведём повторную проверку. При недостаточности доказательств или ошибке запись будет скорректирована или удалена. Клевета нас не интересует.</div></div>
+    </div>
+    <div class="faq-card rv">
+      <button class="faq-btn">Какие доказательства нужны для подтверждения? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Переписка, скриншоты сайтов, банковские выписки, чеки, записи звонков, договоры, документы. Чем больше — тем выше статус «Подтверждён». Без доказательств случай получит статус «На проверке».</div></div>
+    </div>
+    <div class="faq-card rv">
+      <button class="faq-btn">Мои личные данные останутся анонимными? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Да. Email и ваши личные данные никогда не публикуются. Они используются только модератором для уточнений по обращению.</div></div>
+    </div>
+    <div class="faq-card rv">
+      <button class="faq-btn">Можно ли добавить мошенника из другой страны? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Да, международные схемы тоже принимаются. Укажите страну в описании — это поможет другим пользователям найти информацию по нужному региону.</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">СТОП-<span>МОШЕННИК</span></div>
+  <ul class="ft-links">
+    <li><a href="#signs">Признаки</a></li>
+    <li><a href="#encyclopedia">Схемы</a></li>
+    <li><a href="#cases">База</a></li>
+    <li><a href="#submit">Сообщить</a></li>
+    <li><a href="#tips">Советы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <p>Открытая информационная платформа в образовательных целях.<br>
+  Публикация ложных сведений о реальных людях преследуется по закону (ст. 128.1 УК РФ).</p>
+</footer>
+
+<script>
+// Accordion — схемы
+document.querySelectorAll('.sc-head').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.scheme-card');
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.scheme-card').forEach(c => c.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  });
+});
+
+// Accordion — FAQ
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.faq-card');
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.faq-card').forEach(c => c.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  });
+});
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+document.querySelectorAll('.rv').forEach((el, i) => {
+  el.style.transitionDelay = (i % 5) * 50 + 'ms';
+  obs.observe(el);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
